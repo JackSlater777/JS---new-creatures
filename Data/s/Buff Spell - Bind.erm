@@ -1,0 +1,17 @@
+ZVSE2
+
+
+; NOT NEEDED, IT'S IT MAIN MODULE PLAGIN - Bind now also cuts attack of the binded stack to half (Heroes 4 style)
+
+*?FU(OnAfterErmInstructions);
+*!VR(desc:z):S^%T(jsAmetistMod.spell.72.desc.common.desc)^;
+*!SN:H^spell^/72/0/(desc);
+;!SN:H^spell^/72/1/(desc);
+
+
+!?FU(js_AttackPenaltyForBinding);
+!#VA(hook:x);
+
+!!UN:C(hook)/(STRUCT_HOOK_CONTEXT_EBX)/4/?(attack:y);
+!!VR(attack): :2;
+!!UN:C(hook)/(STRUCT_HOOK_CONTEXT_EBX)/4/(attack);

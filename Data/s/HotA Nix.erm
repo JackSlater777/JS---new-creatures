@@ -1,0 +1,15 @@
+ZVSE2
+
+
+; Абилка никсов - игнорирование 30/60% атаки атакующего
+
+
+!?FU(js_AttackPenaltyAgainstNix);
+!#VA(hook:x) (defenderNum:x);
+
+!!UN:C(hook)/(STRUCT_HOOK_CONTEXT_EBX)/4/?(attack:y);
+!!VR(attackFloat:e)&(defenderNum)=(MON_NIX):S(attack) :10 *7;
+!!VR(attackFloat:e)&(defenderNum)=(MON_NIX_WARRIOR):S(attack) :10 *4;
+!!VR(attack):S(attackFloat);
+;!IF:L^attack= %(attack)^;
+!!UN:C(hook)/(STRUCT_HOOK_CONTEXT_EBX)/4/(attack);
